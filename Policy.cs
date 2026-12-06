@@ -88,7 +88,14 @@ namespace ScriptKiddieShield
         {
             get { return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "ScriptKiddieShield"); }
         }
-        public static string InstalledExe { get { return Path.Combine(InstallDir, "ScriptKiddieShield.exe"); } }
+        /// <summary>True when Sentinel runs this exe from its own modules folder (install --hosted, host).</summary>
+        public static bool Hosted;
+
+        /// <summary>The exe the policy (viewer associations) points to: the running exe when hosted by Sentinel.</summary>
+        public static string InstalledExe
+        {
+            get { return Hosted ? System.Reflection.Assembly.GetExecutingAssembly().Location : Path.Combine(InstallDir, "ScriptKiddieShield.exe"); }
+        }
 
         // ------------------------------------------------------------------ model
 
