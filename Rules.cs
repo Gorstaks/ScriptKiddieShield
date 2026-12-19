@@ -137,8 +137,7 @@ namespace ScriptKiddieShield
             {
                 foreach (Match m in ScriptToken.Matches(cmd))
                 {
-                    if (!IsAllowedLocation(m.Value))
-                        return name + " running script " + m.Value + " outside Windows/Program Files";
+                    return name + " running script " + m.Value;
                 }
             }
 

@@ -52,7 +52,10 @@ namespace ScriptKiddieShield
             new[]{"ahk","AutoHotkey script"}, new[]{"ahkl","AutoHotkey library"}, new[]{"jar","Java archive"}, new[]{"jnlp","Java Web Start"},
             new[]{"msc","Management console snap-in"}, new[]{"reg","Registry script"}, new[]{"vba","VBA module"},
             new[]{"appref-ms","ClickOnce shortcut"}, new[]{"settingcontent-ms","Settings shortcut"},
-            new[]{"library-ms","Library description"}, new[]{"searchconnector-ms","Search connector"}, new[]{"com","DOS executable"}
+            new[]{"library-ms","Library description"}, new[]{"searchconnector-ms","Search connector"}, new[]{"com","DOS executable"},
+            new[]{"cjs","CommonJS script"}, new[]{"mjs","JavaScript module"}, new[]{"jsx","JSX script"},
+            new[]{"ts","TypeScript script"}, new[]{"tsx","TSX script"}, new[]{"cts","CommonJS TypeScript"},
+            new[]{"mts","TypeScript module"}
         };
 
         // Script hosts and code-running helpers, blocked by exact path (System32, SysWOW64 and .NET).
@@ -137,6 +140,11 @@ namespace ScriptKiddieShield
             // ---- Safer / SRP
             List<string> types = new List<string>(BaseExecTypes);
             foreach (string t in ExtraExecTypes) if (!types.Contains(t)) types.Add(t);
+            foreach (string[] entry in ScriptExts)
+            {
+                string ext = entry[0].ToUpperInvariant();
+                if (entry[0] != "inf" && !types.Contains(ext)) types.Add(ext);
+            }
             Dw(l, M, Safer, "DefaultLevel", 0x00040000);
             Dw(l, M, Safer, "TransparentEnabled", 2);
             Dw(l, M, Safer, "PolicyScope", 0);
