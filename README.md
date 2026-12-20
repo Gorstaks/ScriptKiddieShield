@@ -70,3 +70,7 @@ This policy can interrupt installers and Windows maintenance tasks that use scri
 - Other Program Files applications that host PowerShell (for example the Visual Studio Package Manager Console) are killed too. Add them to `allowlist.txt`.
 - A user with administrator rights can uninstall it. It resists non-admin tampering, not a determined admin.
 - Not tested here: install and service start (requires elevation). Compile, `.reg` export and the detection rules were tested.
+
+## Code signing policy
+
+Original project code is available under the [MIT license](LICENSE). Third-party components and artwork retain their own terms. See the [Code signing policy](SIGNING.md) for the proposed signing process, privacy information and removal instructions. No application has been submitted by this workflow. Existing downloads have not been signed through this workflow.

@@ -8,6 +8,9 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
+[assembly: AssemblyProduct("ScriptKiddieShield")]
+[assembly: AssemblyVersion("0.0.4.0")]
+
 namespace ScriptKiddieShield
 {
     internal static class Program
