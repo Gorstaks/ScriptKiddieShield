@@ -1,0 +1,35 @@
+name: Build ScriptKiddieShield
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test policy
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $csc = "$env:WINDIR\Microsoft.NET\Framework64\v4.0.30319\csc.exe"
+          & .\build.bat
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $csc /nologo /target:exe /main:PolicyChecks /out:policy-check.exe /r:System.Management.dll /r:System.Windows.Forms.dll /r:System.Drawing.dll /r:System.ServiceProcess.dll *.cs tests\PolicyChecks.cs
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & .\policy-check.exe
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+      - name: Publish new version
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $version = (Get-Content version.txt -Raw).Trim()
+          if ($version -notmatch '^\d+\.\d+\.\d+$') { throw 'Invalid version' }
+          gh release view "v$version" *> $null
+          if ($LASTEXITCODE -eq 0) { Write-Host 'Release already exists'; exit 0 }
+          gh release create "v$version" bin\ScriptKiddieShield.exe --target $env:GITHUB_SHA --title "ScriptKiddieShield $version" --generate-notes
+          exit $LASTEXITCODE
